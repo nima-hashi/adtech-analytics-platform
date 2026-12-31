@@ -1,0 +1,402 @@
+
+/* Campaign performance table card */
+.table-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+/* Table heading */
+.table-header {
+  margin-bottom: 20px;
+}
+
+.table-header h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 6px;
+}
+
+.table-header p {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Allow horizontal scrolling on smaller screens */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Main table layout */
+.campaign-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Table headings */
+.campaign-table th {
+  padding: 14px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Table cells */
+.campaign-table td {
+  padding: 16px;
+  font-size: 13px;
+  color: #4b5563;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Highlight campaign names */
+.campaign-table .campaign-name {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Channel label */
+.channel-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Empty table state */
+.empty-table {
+  text-align: center;
+  padding: 28px !important;
+  color: #9ca3af !important;
+}
+
+
+/* Attribution page layout */
+.attribution-section {
+  margin-top: 28px;
+}
+
+/* Attribution page heading */
+.attribution-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.attribution-heading h2 {
+  font-size: 19px;
+  color: #111827;
+  margin: 0 0 6px;
+}
+
+.attribution-heading p {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Label showing the active attribution model */
+.attribution-model {
+  background: #eef2ff;
+  color: #4f46e5;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Four attribution summary cards */
+.attribution-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.attribution-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.attribution-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.attribution-card h3 {
+  color: #111827;
+  font-size: 27px;
+  margin: 18px 0 6px;
+}
+
+.attribution-card p {
+  color: #9ca3af;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 1100px) {
+  .attribution-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .attribution-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .attribution-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* Data quality dashboard section */
+.data-quality-section {
+  margin-top: 32px;
+}
+
+.data-quality-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.data-quality-heading h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.data-quality-heading p,
+.quality-card p,
+.issues-header p {
+  color: #888;
+  font-size: 13px;
+}
+
+.quality-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.quality-status.has-issues {
+  background: #fff7e6;
+  color: #b7791f;
+}
+
+.quality-status.all-clear {
+  background: #e9f8ef;
+  color: #218653;
+}
+
+/* Data quality summary cards */
+.quality-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.quality-card {
+  background: white;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.quality-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #777;
+  font-size: 13px;
+}
+
+.quality-card h3 {
+  font-size: 28px;
+  margin: 16px 0 6px;
+}
+
+/* Detected issues panel */
+.issues-card {
+  background: white;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.issues-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.issues-header h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.issue-count {
+  background: #f3f4f6;
+  color: #555;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.issue-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid #eee;
+}
+
+.issue-icon {
+  color: #b7791f;
+  padding-top: 2px;
+}
+
+.issue-content {
+  flex: 1;
+}
+
+.issue-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 7px;
+  text-transform: capitalize;
+}
+
+.issue-title-row strong {
+  font-size: 14px;
+}
+
+.severity-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.severity-info {
+  background: #eef2ff;
+  color: #555fc7;
+}
+
+.severity-warning {
+  background: #fff7e6;
+  color: #b7791f;
+}
+
+.severity-error {
+  background: #feecec;
+  color: #c53030;
+}
+
+.issue-content p {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.issue-reference {
+  display: inline-block;
+  font-size: 12px;
+  color: #555;
+  background: #f5f5f5;
+  padding: 5px 8px;
+  border-radius: 5px;
+  margin-right: 8px;
+}
+
+.no-issues {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  color: #218653;
+  border-top: 1px solid #eee;
+}
+
+.no-issues strong {
+  font-size: 14px;
+}
+
+.no-issues p {
+  color: #888;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.data-quality-message,
+.data-quality-error {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.data-quality-error {
+  color: #c53030;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 768px) {
+  .quality-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .data-quality-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* Smooth scrolling when navigating dashboard sections. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent section headings from sitting too close to the top. */
+.dashboard-anchor,
+#overview {
+  scroll-margin-top: 30px;
+}
