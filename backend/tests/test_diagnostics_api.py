@@ -1,20 +1,9 @@
 
-from fastapi.testclient import TestClient
-
-from app.main import app
-from app.database import Base, engine
-
-
-client = TestClient(app)
-
-
-def setup_function():
-    """Reset the database before each test."""
-    Base.metadata.drop_all(bind=engine)
-    Base.metadata.create_all(bind=engine)
-
-
-def test_data_quality_diagnostics():
+def test_data_quality_diagnostics(client):
+    """
+    Verify that the diagnostics endpoint identifies missing user IDs,
+    conversions without clicks, and campaigns without activity.
+    """
 
     # 1. Create a client.
     client_response = client.post(
@@ -25,10 +14,11 @@ def test_data_quality_diagnostics():
         }
     )
 
+    assert client_response.status_code == 201
     client_id = client_response.json()["id"]
 
     # 2. Create two campaigns.
-    campaign_1 = client.post(
+    campaign_1_response = client.post(
         "/api/campaigns",
         json={
             "name": "Search Campaign",
@@ -36,9 +26,12 @@ def test_data_quality_diagnostics():
             "budget": 5000,
             "client_id": client_id
         }
-    ).json()
+    )
 
-    campaign_2 = client.post(
+    assert campaign_1_response.status_code == 201
+    campaign_1 = campaign_1_response.json()
+
+    campaign_2_response = client.post(
         "/api/campaigns",
         json={
             "name": "YouTube Campaign",
@@ -46,10 +39,13 @@ def test_data_quality_diagnostics():
             "budget": 3000,
             "client_id": client_id
         }
-    ).json()
+    )
+
+    assert campaign_2_response.status_code == 201
+    campaign_2 = campaign_2_response.json()
 
     # 3. Record a click with a user ID.
-    client.post(
+    click_1 = client.post(
         "/api/events",
         json={
             "event_id": "click_1",
@@ -60,8 +56,10 @@ def test_data_quality_diagnostics():
         }
     )
 
+    assert click_1.status_code == 201
+
     # 4. Record a click without a user ID.
-    client.post(
+    click_2 = client.post(
         "/api/events",
         json={
             "event_id": "click_2",
@@ -72,8 +70,10 @@ def test_data_quality_diagnostics():
         }
     )
 
+    assert click_2.status_code == 201
+
     # 5. Record a conversion without a previous click.
-    client.post(
+    conversion = client.post(
         "/api/events",
         json={
             "event_id": "conversion_1",
@@ -83,6 +83,8 @@ def test_data_quality_diagnostics():
             "conversion_value": 100
         }
     )
+
+    assert conversion.status_code == 201
 
     # 6. Request diagnostics.
     response = client.get("/api/diagnostics")
@@ -101,11 +103,7 @@ def test_data_quality_diagnostics():
         for issue in results["issues"]
     ]
 
-    # Missing user ID on click.
+    # Verify each expected diagnostic.
     assert "missing_user_id" in issue_types
-
-    # Conversion without a previous click.
     assert "conversion_without_click" in issue_types
-
-    # Campaign 2 has no recorded events.
     assert "campaign_without_activity" in issue_types

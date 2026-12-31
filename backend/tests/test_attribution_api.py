@@ -1,21 +1,9 @@
 
-from fastapi.testclient import TestClient
-
-from app.main import app
-from app.database import Base, engine, get_db, SessionLocal
-
-
-# Create a test client for making API requests.
-client = TestClient(app)
-
-
-# Reset the database before each test.
-def setup_function():
-    Base.metadata.drop_all(bind=engine)
-    Base.metadata.create_all(bind=engine)
-
-
-def test_cross_campaign_last_click_attribution():
+def test_cross_campaign_last_click_attribution(client):
+    """
+    Verify that the most recent click receives credit for a conversion,
+    even when the click and conversion belong to different campaigns.
+    """
 
     # 1. Create a client.
     client_response = client.post(
