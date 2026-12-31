@@ -1,38 +1,397 @@
 
-/* Campaign performance table card */
+/* =========================================
+   GLOBAL DASHBOARD LAYOUT
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f7f8fc;
+  color: #182230;
+  font-family: "Inter", sans-serif;
+}
+
+/* Main two-column application layout. */
+.dashboard-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Main content occupies the remaining space beside the sidebar. */
+.dashboard-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+/* Main dashboard content area. */
+.dashboard-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px 32px 48px;
+  flex: 1;
+}
+
+/* Keep anchored sections visible when navigating. */
+.dashboard-anchor,
+#overview {
+  scroll-margin-top: 30px;
+}
+
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 245px;
+  min-height: 100vh;
+  padding: 25px 16px 18px;
+  background: #ffffff;
+  border-right: 1px solid #e8eaf0;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px;
+  margin-bottom: 42px;
+  color: #182230;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  background: #5146e5;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.sidebar-section-label {
+  padding: 0 12px;
+  margin-bottom: 12px;
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 43px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #687386;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:hover {
+  background: #f5f5ff;
+  color: #5146e5;
+}
+
+.nav-item.active {
+  background: #eeedff;
+  color: #5146e5;
+  font-weight: 600;
+}
+
+.nav-item svg {
+  flex-shrink: 0;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.workspace-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 9px 4px;
+  margin-top: 17px;
+  border-top: 1px solid #eef0f4;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e9e7ff;
+  color: #5146e5;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.workspace-profile strong,
+.workspace-profile small {
+  display: block;
+}
+
+.workspace-profile strong {
+  margin-bottom: 4px;
+  color: #273244;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.workspace-profile small {
+  color: #929aaa;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   TOP HEADER
+   ========================================= */
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 112px;
+  padding: 23px 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.breadcrumb {
+  margin: 0 0 9px;
+  color: #9ca3af;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: #182230;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.header-subtitle {
+  margin: 6px 0 0;
+  color: #8a94a5;
+  font-size: 12px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #e7e9ef;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #687386;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: #f7f7fb;
+  color: #5146e5;
+}
+
+.date-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid #e7e9ef;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #536071;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.date-button:hover {
+  background: #f7f7fb;
+}
+
+
+/* =========================================
+   DASHBOARD SECTION HEADINGS
+   ========================================= */
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  margin: 0 0 6px;
+  color: #182230;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #8a94a5;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   KPI / METRIC CARDS
+   ========================================= */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.metric-card {
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e7e9ef;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(20, 30, 50, 0.02);
+}
+
+.metric-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.metric-title {
+  color: #778194;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #f0efff;
+  color: #6257df;
+}
+
+.metric-value {
+  margin: 17px 0 12px;
+  color: #182230;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.metric-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.metric-change {
+  color: #218653;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.metric-description {
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   CAMPAIGN PERFORMANCE TABLE
+   ========================================= */
+
 .table-card {
+  margin-top: 24px;
+  padding: 24px;
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
-  padding: 24px;
-  margin-top: 24px;
 }
 
-/* Table heading */
 .table-header {
   margin-bottom: 20px;
 }
 
 .table-header h2 {
+  margin: 0 0 6px;
+  color: #111827;
   font-size: 17px;
   font-weight: 600;
-  color: #111827;
-  margin: 0 0 6px;
 }
 
 .table-header p {
-  font-size: 13px;
-  color: #6b7280;
   margin: 0;
+  color: #6b7280;
+  font-size: 13px;
 }
 
-/* Allow horizontal scrolling on smaller screens */
 .table-container {
   width: 100%;
   overflow-x: auto;
 }
 
-/* Main table layout */
 .campaign-table {
   width: 100%;
   border-collapse: collapse;
@@ -40,33 +399,29 @@
   white-space: nowrap;
 }
 
-/* Table headings */
 .campaign-table th {
   padding: 14px 16px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #6b7280;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   background: #f9fafb;
   border-bottom: 1px solid #e5e7eb;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-/* Table cells */
 .campaign-table td {
   padding: 16px;
-  font-size: 13px;
-  color: #4b5563;
   border-bottom: 1px solid #f3f4f6;
+  color: #4b5563;
+  font-size: 13px;
 }
 
-/* Highlight campaign names */
 .campaign-table .campaign-name {
-  font-weight: 600;
   color: #111827;
+  font-weight: 600;
 }
 
-/* Channel label */
 .channel-badge {
   display: inline-block;
   padding: 5px 9px;
@@ -78,52 +433,208 @@
   text-transform: capitalize;
 }
 
-/* Empty table state */
 .empty-table {
-  text-align: center;
   padding: 28px !important;
   color: #9ca3af !important;
+  text-align: center;
 }
 
 
-/* Attribution page layout */
+/* =========================================
+   CAMPAIGN STATUS AND ACTION BUTTONS
+   ========================================= */
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.paused {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.campaign-action-button {
+  padding: 7px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.campaign-action-button:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.campaign-action-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   CREATE CAMPAIGN FORM
+   ========================================= */
+
+.create-campaign-section {
+  margin-top: 28px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.create-campaign-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.create-campaign-heading h2 {
+  margin: 0 0 6px;
+  color: #182230;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.create-campaign-heading p {
+  margin: 0;
+  color: #8a94a5;
+  font-size: 12px;
+}
+
+.create-campaign-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-group label {
+  color: #465164;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dfe3eb;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #273244;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #7167e8;
+  box-shadow: 0 0 0 3px rgba(81, 70, 229, 0.1);
+}
+
+.create-campaign-button {
+  align-self: end;
+  min-height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background: #5146e5;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.create-campaign-button:hover:not(:disabled) {
+  background: #4035c7;
+}
+
+.create-campaign-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.success-message,
+.error-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+}
+
+.success-message {
+  color: #218653;
+}
+
+.error-message {
+  color: #c53030;
+}
+
+
+/* =========================================
+   ATTRIBUTION SECTION
+   ========================================= */
+
 .attribution-section {
   margin-top: 28px;
 }
 
-/* Attribution page heading */
 .attribution-heading {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   margin-bottom: 22px;
 }
 
 .attribution-heading h2 {
-  font-size: 19px;
-  color: #111827;
   margin: 0 0 6px;
+  color: #111827;
+  font-size: 19px;
 }
 
 .attribution-heading p {
-  font-size: 13px;
-  color: #6b7280;
   margin: 0;
+  color: #6b7280;
+  font-size: 13px;
 }
 
-/* Label showing the active attribution model */
 .attribution-model {
+  padding: 8px 12px;
+  border-radius: 7px;
   background: #eef2ff;
   color: #4f46e5;
-  border-radius: 7px;
-  padding: 8px 12px;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-/* Four attribution summary cards */
 .attribution-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -132,52 +643,37 @@
 }
 
 .attribution-card {
+  padding: 20px;
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
-  padding: 20px;
 }
 
 .attribution-card-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   color: #6b7280;
   font-size: 12px;
 }
 
 .attribution-card h3 {
+  margin: 18px 0 6px;
   color: #111827;
   font-size: 27px;
-  margin: 18px 0 6px;
 }
 
 .attribution-card p {
+  margin: 0;
   color: #9ca3af;
   font-size: 12px;
-  margin: 0;
-}
-
-/* Responsive layout for smaller screens */
-@media (max-width: 1100px) {
-  .attribution-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .attribution-metrics {
-    grid-template-columns: 1fr;
-  }
-
-  .attribution-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }
 
 
-/* Data quality dashboard section */
+/* =========================================
+   DATA QUALITY SECTION
+   ========================================= */
+
 .data-quality-section {
   margin-top: 32px;
 }
@@ -191,14 +687,13 @@
 }
 
 .data-quality-heading h2 {
-  font-size: 20px;
   margin-bottom: 6px;
 }
 
 .data-quality-heading p,
 .quality-card p,
 .issues-header p {
-  color: #888;
+  color: #888888;
   font-size: 13px;
 }
 
@@ -222,60 +717,58 @@
   color: #218653;
 }
 
-/* Data quality summary cards */
 .quality-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 24px;
 }
 
 .quality-card {
-  background: white;
+  padding: 20px;
+  background: #ffffff;
   border: 1px solid #eaeaea;
   border-radius: 12px;
-  padding: 20px;
 }
 
 .quality-card-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  color: #777;
+  justify-content: space-between;
+  color: #777777;
   font-size: 13px;
 }
 
 .quality-card h3 {
-  font-size: 28px;
   margin: 16px 0 6px;
+  font-size: 28px;
 }
 
-/* Detected issues panel */
 .issues-card {
-  background: white;
+  padding: 22px;
+  background: #ffffff;
   border: 1px solid #eaeaea;
   border-radius: 12px;
-  padding: 22px;
 }
 
 .issues-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  justify-content: space-between;
   gap: 12px;
+  margin-bottom: 20px;
 }
 
 .issues-header h3 {
-  font-size: 16px;
   margin-bottom: 5px;
+  font-size: 16px;
 }
 
 .issue-count {
-  background: #f3f4f6;
-  color: #555;
   padding: 6px 10px;
   border-radius: 20px;
+  background: #f3f4f6;
+  color: #555555;
   font-size: 12px;
 }
 
@@ -284,16 +777,17 @@
   align-items: flex-start;
   gap: 14px;
   padding: 18px 0;
-  border-top: 1px solid #eee;
+  border-top: 1px solid #eeeeee;
 }
 
 .issue-icon {
-  color: #b7791f;
   padding-top: 2px;
+  color: #b7791f;
 }
 
 .issue-content {
   flex: 1;
+  min-width: 0;
 }
 
 .issue-title-row {
@@ -310,10 +804,10 @@
 }
 
 .severity-badge {
-  font-size: 11px;
-  font-weight: 600;
   padding: 4px 8px;
   border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -333,19 +827,19 @@
 }
 
 .issue-content p {
-  color: #777;
-  font-size: 13px;
   margin-bottom: 8px;
+  color: #777777;
+  font-size: 13px;
 }
 
 .issue-reference {
   display: inline-block;
-  font-size: 12px;
-  color: #555;
-  background: #f5f5f5;
+  margin-right: 8px;
   padding: 5px 8px;
   border-radius: 5px;
-  margin-right: 8px;
+  background: #f5f5f5;
+  color: #555555;
+  font-size: 12px;
 }
 
 .no-issues {
@@ -353,8 +847,8 @@
   align-items: center;
   gap: 12px;
   padding: 20px 0;
+  border-top: 1px solid #eeeeee;
   color: #218653;
-  border-top: 1px solid #eee;
 }
 
 .no-issues strong {
@@ -362,9 +856,9 @@
 }
 
 .no-issues p {
-  color: #888;
-  font-size: 13px;
   margin-top: 5px;
+  color: #888888;
+  font-size: 13px;
 }
 
 .data-quality-message,
@@ -377,69 +871,122 @@
   color: #c53030;
 }
 
-/* Responsive layout for smaller screens */
-@media (max-width: 768px) {
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 1200px) {
+  .metrics-grid,
+  .attribution-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-content {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 205px;
+  }
+
+  .dashboard-header {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .quality-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard-layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 14px;
+    border-right: none;
+    border-bottom: 1px solid #e8eaf0;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 15px;
+  }
+
+  .sidebar-section-label,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 3px;
+  }
+
+  .nav-item {
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .nav-item svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .dashboard-content {
+    padding: 22px 16px 36px;
+  }
+
+  .metrics-grid,
+  .attribution-metrics,
   .quality-metrics {
     grid-template-columns: 1fr;
   }
 
+  .create-campaign-form {
+    grid-template-columns: 1fr;
+  }
+
+  .attribution-heading,
   .data-quality-heading {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .table-card,
+  .create-campaign-section {
+    padding: 17px;
+  }
 }
 
+@media (max-width: 400px) {
+  .metric-value {
+    font-size: 23px;
+  }
 
-/* Smooth scrolling when navigating dashboard sections. */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Prevent section headings from sitting too close to the top. */
-.dashboard-anchor,
-#overview {
-  scroll-margin-top: 30px;
-}
-
-
-/* Campaign status indicators. */
-.status-badge {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-
-.status-badge.active {
-  background-color: #dcfce7;
-  color: #166534;
-}
-
-.status-badge.paused {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-/* Pause and resume campaign controls. */
-.campaign-action-button {
-  padding: 7px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background-color: white;
-  color: #374151;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.campaign-action-button:hover:not(:disabled) {
-  background-color: #f3f4f6;
-}
-
-.campaign-action-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+  .date-button {
+    font-size: 11px;
+  }
 }
