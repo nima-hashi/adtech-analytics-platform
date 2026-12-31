@@ -30,12 +30,12 @@ function App() {
   // Store detailed analytics for each individual campaign.
   const [campaignAnalytics, setCampaignAnalytics] = useState([]);
 
-  // Track loading and error states.
+  // Track loading, errors, and campaign status updates.
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [updatingCampaignId, setUpdatingCampaignId] = useState(null);
 
   // Fetch campaigns, events, and campaign analytics from FastAPI.
-  // useCallback allows this function to be reused after creating a campaign.
   const fetchDashboardData = useCallback(async () => {
     try {
       setLoading(true);
@@ -47,12 +47,10 @@ function App() {
         fetch(`${API_URL}/api/events`)
       ]);
 
-      // Stop if either request failed.
       if (!campaignResponse.ok || !eventResponse.ok) {
         throw new Error("Failed to fetch campaigns or events.");
       }
 
-      // Convert API responses into JavaScript arrays.
       const campaignData = await campaignResponse.json();
       const eventData = await eventResponse.json();
 
@@ -73,10 +71,24 @@ function App() {
         })
       );
 
-      // Save all API responses in React state.
+      // Combine performance metrics with campaign management data.
+      // Analytics provides campaign_id; the campaign endpoint provides status.
+      const combinedCampaignData = analyticsData.map((analytics) => {
+        const campaign = campaignData.find(
+          (item) => item.id === analytics.campaign_id
+        );
+
+        return {
+          ...analytics,
+          status: campaign?.status ?? "unknown",
+          budget: campaign?.budget ?? 0
+        };
+      });
+
+      // Save the API responses in React state.
       setCampaigns(campaignData);
       setEvents(eventData);
-      setCampaignAnalytics(analyticsData);
+      setCampaignAnalytics(combinedCampaignData);
 
     } catch (err) {
       setError(err.message);
@@ -84,6 +96,39 @@ function App() {
       setLoading(false);
     }
   }, []);
+
+  // Update a campaign's status through the backend API.
+  const handleStatusChange = async (campaignId, newStatus) => {
+    try {
+      setUpdatingCampaignId(campaignId);
+      setError("");
+
+      const response = await fetch(
+        `${API_URL}/api/campaigns/${campaignId}/status`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            status: newStatus
+          })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to update campaign status.");
+      }
+
+      // Refresh campaign information and analytics after the update.
+      await fetchDashboardData();
+
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setUpdatingCampaignId(null);
+    }
+  };
 
   // Load dashboard data when the application first mounts.
   useEffect(() => {
@@ -117,13 +162,11 @@ function App() {
   const eventsByDate = {};
 
   events.forEach((event) => {
-    // Format the event timestamp as a readable date.
     const date = new Date(event.created_at).toLocaleDateString(
       "en-US",
       { month: "short", day: "numeric" }
     );
 
-    // Initialize a date if it doesn't exist.
     if (!eventsByDate[date]) {
       eventsByDate[date] = {
         date,
@@ -132,7 +175,6 @@ function App() {
       };
     }
 
-    // Count impressions and clicks.
     if (event.event_type === "impression") {
       eventsByDate[date].impressions += 1;
     }
@@ -224,11 +266,15 @@ function App() {
 
                 {/* Form for creating new campaigns. */}
                 <CreateCampaign
-                  onCreated={() => fetchDashboardData()}
+                  onCreated={fetchDashboardData}
                 />
 
-                {/* Performance table refreshes after campaign creation. */}
-                <CampaignTable campaigns={campaignAnalytics} />
+                {/* Campaign table includes status and management actions. */}
+                <CampaignTable
+                  campaigns={campaignAnalytics}
+                  onStatusChange={handleStatusChange}
+                  updatingCampaignId={updatingCampaignId}
+                />
               </div>
 
               {/* Conversion attribution section. */}
